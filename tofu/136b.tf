@@ -1,17 +1,17 @@
-resource "openstack_containerinfra_cluster_v1" "k8s_136a" {
-  name                = "quarry-136a"
-  cluster_template_id = resource.openstack_containerinfra_clustertemplate_v1.template_136a.id
+resource "openstack_containerinfra_cluster_v1" "k8s_136b" {
+  name                = "quarry-136b"
+  cluster_template_id = resource.openstack_containerinfra_clustertemplate_v1.template_136b.id
   master_count        = 1
   node_count          = 3
 }
 
 resource "local_file" "kube_config" {
-  content  = resource.openstack_containerinfra_cluster_v1.k8s_136a.kubeconfig.raw_config
+  content  = resource.openstack_containerinfra_cluster_v1.k8s_136b.kubeconfig.raw_config
   filename = "kube.config"
 }
 
-resource "openstack_containerinfra_clustertemplate_v1" "template_136a" {
-  name                  = "quarry-136a"
+resource "openstack_containerinfra_clustertemplate_v1" "template_136b" {
+  name                  = "quarry-136b"
   coe                   = "kubernetes"
   dns_nameserver        = "8.8.8.8"
   docker_storage_driver = "overlay2"
@@ -20,7 +20,7 @@ resource "openstack_containerinfra_clustertemplate_v1" "template_136a" {
   fixed_subnet          = "vxlan-dualstack-ipv4"
   fixed_network         = "VXLAN/IPv6-dualstack"
   flavor                = "g4.cores4.ram8.disk20"
-  image                 = "ubuntu-22.04-v1.36.5-for-magnum"
+  image                 = "0e56f17c-bb82-4b63-a4b6-ed25455871ce"
   master_flavor         = "g4.cores2.ram4.disk20"
   master_lb_enabled     = "true"
   network_driver        = "calico"
